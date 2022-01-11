@@ -15,7 +15,7 @@ Treat each `devices.id` as a unique combination of device + sensor.  Create a ne
 Add a new table (`devices_sensors`) that links the devices and sensors tables with a timestamp, similar to the behaviour of `devices_locations`
 
 ### Database changes
-* Create new table `devices_sensors` with the following fields: 
+* [ ] Create new table `devices_sensors` with the following fields: 
   
 |name|type|
 |----|----|
@@ -24,50 +24,50 @@ Add a new table (`devices_sensors`) that links the devices and sensors tables wi
 |`device_id`|`UUID`|
 |`sensor_id` |`UUID`|
 
-* Populate `devices_sensors`, linking all existing sensor-device combinations using `devices.acquired on` as the timestamp
-* For all "human observation" sensors, use arbitrary early date as timestamp 
-* Ensure there are no other devices that are missing timestamp
-* Remove `sensors.device_id` foreign key?
-* Update SQL statements used to create database to reflect changes
+* [ ] Populate `devices_sensors`, linking all existing sensor-device combinations using `devices.acquired on` as the timestamp
+* [ ] For all "human observation" sensors, use arbitrary early date as timestamp 
+* [ ] Ensure there are no other devices that are missing timestamp
+* [ ] Remove `sensors.device_id` foreign key?
+* [ ] Update SQL statements used to create database to reflect changes
 ### PermafrostDB (R-package) changes
 ### Behavioural Changes
 ### SensorDB Changes
-* No changes to `sensorDb-command`
-* Modify `Sensor` object
-    * Remove any Java representation of the `sensors.device_id` field
-        * Deal with any calls to `sensor.setDeviceId()` 
-        * Remove attribute `deviceId`
-        * Delete or deprecate methods `sensor.setDeviceId()` and `sensor.getDeviceId()`
-        * any `resultSet` returned from the database when creating a sensor needs indices incremented 
-    * does `getSensorsFromDeviceId` need to accept a date as a second argument? Or change how uplodas are handled?
-* Create new `DeviceSensor` object that looks like `DeviceLocation`
-* Modify `DbApiJdbc` object (and also `DbApiMemory()` for testing purposes and also in the `DbAPI` interface)
-    * Create new method `createDeviceSensor`
-    * Create new method `getDeviceSensor`
-    * Create new method `getDeviceSensorFromDeviceId`
-    * Create new method `getSensorFromDeviceSensor` 
-    * Modify `createSensor` 
-        * do not include `device_id` (will need to link it to a device elsewhere)
-        * update indices of resultset and database statement values
-    * Modify `createDevice` : don't `setDeviceId` for created sensors. Instead, create a new record in `devices_sensors` using `createDeviceSensor` (what happens if this crashes: orphaned sensors? what needs to be checked? can we access the `id` of both the sensor (yes, from `createSensor`) and device (yes - from `resultSet`) as they're being created?) 
-* Changes to `DbServletActions.java`
-    * Create method `addDeviceSensor`
-    * Create method `buildDeviceSensorJson`
-    * Create method `getDeviceSensors`
-    * Modify `getSensorsFromDeviceId` or create `getSensorsFromDeviceIdAtTimestamp` to only get sensors at particular time
-    * Modify `buildSensorJson` to not include 
-* Changes to `sensorDb-upload-observations/*`
-    * Create class `DeviceSensorInventory` analogous to `DeviceLocator`
-        * create method `getSensorsFromTimestamp` (`public List<Sensor> getSensorsFromTimestamp(Date timestamp)`)
-* **Changes to `SensorFileImporter` (I think this is where things get tough)**
-    * Currently, the class gets all sensors through a call to `dbAPI.getSensorsFromDeviceId(device_id)`. Then checks to make sure each label points to a single sensor and that all columns (labels have a sensor) (a bijection?). We will start to return duplicate sensors-per-label. The method `insertSample` takes the `Sensor` object and a `DeviceLocator` which uses the timestamp to get the proper location.  There would be an analagous solution where we pass a label and a `DeviceSensorInventory`.  But we should still check that there aren't duplicate/missing sensor:label relations _for that particular timestep_.
-    * create new class `DeviceSensorHistory(List<deviceSensor> devicesSensors, List<Sensor> Sensors)` with method `List<Sensor> sensorsFromTimestamp(Date correctedTime)` 
-    * Create new class `SensorSelector(List<Sensor> sensors, List<String> labels) with method `Sensor sensorFromLabel(String label)`. This creates the `HashMap<String,Sensor>` that is currently done in `SensorFileImporter.importFile` and performs the necessary checks.  The `SensorSelector` is passed to `insertSample` along with the `String sensorLabel` for a particular observation.
-* Deal with the creation of new sensor-device combinations from a template
-    * we'll have to also make the timestamped linking record
-    * traces back to `getSensorsFromDeviceId`
-* Testing
-    * Review and modify existing tests where the tests use sensor.deviceId
-    * Create new tests (following examples from analogous classes and their tests)
-* New major version
+* [ ] No changes to `sensorDb-command`
+* [ ] Modify `Sensor` object
+    * [ ] Remove any Java representation of the `sensors.device_id` field
+        * [ ] Deal with any calls to `sensor.setDeviceId()` 
+        * [ ] Remove attribute `deviceId`
+        * [ ] Delete or deprecate methods `sensor.setDeviceId()` and `sensor.getDeviceId()`
+        * [ ] any `resultSet` returned from the database when creating a sensor needs indices incremented 
+    * [ ] does `getSensorsFromDeviceId` need to accept a date as a second argument? Or change how uplodas are handled?
+* [ ] Create new `DeviceSensor` object that looks like `DeviceLocation`
+* [ ] Modify `DbApiJdbc` object (and also `DbApiMemory()` for testing purposes and also in the `DbAPI` interface)
+    * [ ] Create new method `createDeviceSensor`
+    * [ ] Create new method `getDeviceSensor`
+    * [ ] Create new method `getDeviceSensorFromDeviceId`
+    * [ ] Create new method `getSensorFromDeviceSensor` 
+    * [ ] Modify `createSensor` 
+        * [ ] do not include `device_id` (will need to link it to a device elsewhere)
+        * [ ] update indices of resultset and database statement values
+    * [ ] Modify `createDevice` : don't `setDeviceId` for created sensors. Instead, create a new record in `devices_sensors` using `createDeviceSensor` (what happens if this crashes: orphaned sensors? what needs to be checked? can we access the `id` of both the sensor (yes, from `createSensor`) and device (yes - from `resultSet`) as they're being created?) 
+* [ ] Changes to `DbServletActions.java`
+    * [ ] Create method `addDeviceSensor`
+    * [ ] Create method `buildDeviceSensorJson`
+    * [ ] Create method `getDeviceSensors`
+    * [ ] Modify `getSensorsFromDeviceId` or create `getSensorsFromDeviceIdAtTimestamp` to only get sensors at particular time
+    * [ ] Modify `buildSensorJson` to not include 
+* [ ] Changes to `sensorDb-upload-observations/*`
+    * [ ] Create class `DeviceSensorInventory` analogous to `DeviceLocator`
+        * [ ] create method `getSensorsFromTimestamp` (`public List<Sensor> getSensorsFromTimestamp(Date timestamp)`)
+* [ ] **Changes to `SensorFileImporter` (I think this is where things get tough)**
+    * [ ] Currently, the class gets all sensors through a call to `dbAPI.getSensorsFromDeviceId(device_id)`. Then checks to make sure each label points to a single sensor and that all columns (labels have a sensor) (a bijection?). We will start to return duplicate sensors-per-label. The method `insertSample` takes the `Sensor` object and a `DeviceLocator` which uses the timestamp to get the proper location.  There would be an analagous solution where we pass a label and a `DeviceSensorInventory`.  But we should still check that there aren't duplicate/missing sensor:label relations _for that particular timestep_.
+    * [ ] create new class `DeviceSensorHistory(List<deviceSensor> devicesSensors, List<Sensor> Sensors)` with method `List<Sensor> sensorsFromTimestamp(Date correctedTime)` 
+    * [ ] Create new class `SensorSelector(List<Sensor> sensors, List<String> labels) with method `Sensor sensorFromLabel(String label)`. This creates the `HashMap<String,Sensor>` that is currently done in `SensorFileImporter.importFile` and performs the necessary checks.  The `SensorSelector` is passed to `insertSample` along with the `String sensorLabel` for a particular observation.
+* [ ] Deal with the creation of new sensor-device combinations from a template
+    * [ ] we'll have to also make the timestamped linking record
+    * [ ] traces back to `getSensorsFromDeviceId`
+* [ ] Testing
+    * [ ] Review and modify existing tests where the tests use sensor.deviceId
+    * [ ] Create new tests (following examples from analogous classes and their tests)
+* [ ] New major version
 ### Microservices (PermafrostNet) changes
