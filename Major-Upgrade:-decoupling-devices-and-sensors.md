@@ -1,10 +1,14 @@
+We need to handle cases where the device is moved to a different sensor (either because the sensors die, or for convenience instead of changing batteries in the field) 
+
 ## Stephan's Solution
 Treat each `devices.id` as a unique combination of device + sensor.  Create a new devices entry whenever the device + sensor combination is changed, and "move" the old device (with identical `devices.serial_number`) to a new `location` ("device nirvana") with `record_observations=FALSE`. 
 
 ### Database changes
 ### PermafrostDB (R-package) changes
 ### Behavioural Changes
+* When swapping loggers in the field, *must* record which loggers were swapped (e.g. replaced E50xxx with E50yyy at site z on 'YYYYMMDD HHMMSS')
 ### SensorDB Changes
+* 
 ### Microservices (PermafrostNet) changes
 
 ## Link table Solution
@@ -40,6 +44,8 @@ Add a new table (`devices_sensors`) that links the devices and sensors tables wi
     * Create new method `getDeviceSensor` in `DbApiJdbc`.
     * Create new method `getDeviceSensorFromDeviceId` in `DbApiJdbc`
     * Create new method `getSensorFromDeviceSensor` in `DbApiJdbc`
+    * Modify `createSensor` to not include `device_id` (will need to link it to a device elsewhere)
+    * Modify `createDevice` : don't `setDeviceId` for created sensors. Instead, create a new record in `devices_sensors` using `createDeviceSensor` (what happens if this crashes: orphaned sensors? what needs to be checked? can we access the `id` of both the sensor (yes, from `createSensor`) and device (yes - from `resultSet`) as they're being created?) 
 * Changes to `DbServletActions.java`
     * Create method `addDeviceSensor`
     * Create method `buildDeviceSensorJson`
