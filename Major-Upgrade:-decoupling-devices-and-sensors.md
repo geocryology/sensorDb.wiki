@@ -12,10 +12,14 @@ Add a new table (`devices_sensors`) that links the devices and sensors tables wi
 
 ### Database changes
 * Create new table `devices_sensors` with the following fields: 
- - `id` : `UUID`
- - `timestamp` : `TIMESTAMP(6) WITH TIME ZONE`
- - `device_id` : `UUID`
- - `sensor_id` : `UUID`
+  
+|name | type|
+  |----|----|
+  |`id` |`UUID` |
+|`timestamp`|`TIMESTAMP(6) WITH TIME ZONE`|
+|`device_id`|`UUID`|
+|`sensor_id` |`UUID`|
+
 * Populate `devices_sensors`, linking all existing sensor-device combinations using `devices.acquired on` as the timestamp
 * For all "human observation" sensors, use arbitrary early date as timestamp 
 * Ensure there are no other devices that are missing timestamp
