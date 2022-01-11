@@ -28,17 +28,29 @@ Add a new table (`devices_sensors`) that links the devices and sensors tables wi
 ### PermafrostDB (R-package) changes
 ### Behavioural Changes
 ### SensorDB Changes
+* No changes to `sensorDb-command`
 * Modify `Sensor` object
     * Remove any Java representation of the `sensors.device_id` field
         * Deal with any calls to `sensor.setDeviceId()` (
         * calls to `setDeviceId`
-    * `getSensorsFromDeviceId` needs to accept a date as a second argument?
+    * does `getSensorsFromDeviceId` need to accept a date as a second argument? Or change how uplodas are handled?
 * Create new `DeviceSensor` object that looks like `DeviceLocation`
+* Modify `DbApiJdbc` object
     * Create new method `createDeviceSensor` in `DbApiJdbc`
     * Create new method `getDeviceSensor` in `DbApiJdbc`.
     * Create new method `getDeviceSensorFromDeviceId` in `DbApiJdbc`
     * Create new method `getSensorFromDeviceSensor` in `DbApiJdbc`
-
-* Change any SQL statements that JOIN `sensors` and `devices`
+* Changes to `DbServletActions.java`
+    * Create method `addDeviceSensor`
+    * Create method `buildDeviceSensorJson`
+    * Create method `getDeviceSensors`
+    * Modify `getSensorsFromDeviceId` or create `getSensorsFromDeviceIdAtTimestamp` to only get sensors at particular time
+    * Modify `buildSensorJson` to not include 
+* Changes to `sensorDb-upload-observations/*`
+    * Create class `DeviceSensorInventory` analogous to `DeviceLocator`
+        * create method `getSensorsFromTimestamp` (`public List<Sensor> getSensorsFromTimestamp(Date timestamp)`)
+* **Changes to `SensorFileImporter` (I think this is where things get tough)**
+    * Currently, the class gets all sensors through a call to `dbAPI.getSensorsFromDeviceId(device_id)`. Then checks to make sure each label points to a single sensor and that all columns (labels have a sensor) (a bijection?). We will start to return duplicate sensors-per-label. The method `insertSample` takes the `Sensor` object and a `DeviceLocator` which uses the timestamp to get the proper location.  There would be an analagous solution where we pass a label and a `DeviceSensorInventory`.  But we should still check that there aren't duplicate/missing sensor:label relations _for that particular timestep_.
 * Deal with the creation of new sensor-device combinations from a template
+    * traces back to `getSensorsFromDeviceId`
 ### Microservices (PermafrostNet) changes
