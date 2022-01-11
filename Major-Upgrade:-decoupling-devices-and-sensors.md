@@ -35,8 +35,10 @@ Add a new table (`devices_sensors`) that links the devices and sensors tables wi
 * No changes to `sensorDb-command`
 * Modify `Sensor` object
     * Remove any Java representation of the `sensors.device_id` field
-        * Deal with any calls to `sensor.setDeviceId()` (
-        * calls to `setDeviceId`
+        * Deal with any calls to `sensor.setDeviceId()` 
+        * Remove attribute `deviceId`
+        * Delete or deprecate methods `sensor.setDeviceId()` and `sensor.getDeviceId()`
+        * any `resultSet` returned from the database when creating a sensor needs indices incremented 
     * does `getSensorsFromDeviceId` need to accept a date as a second argument? Or change how uplodas are handled?
 * Create new `DeviceSensor` object that looks like `DeviceLocation`
 * Modify `DbApiJdbc` object (and also `DbApiMemory()` for testing purposes and also in the `DbAPI` interface)
@@ -44,7 +46,9 @@ Add a new table (`devices_sensors`) that links the devices and sensors tables wi
     * Create new method `getDeviceSensor`
     * Create new method `getDeviceSensorFromDeviceId`
     * Create new method `getSensorFromDeviceSensor` 
-    * Modify `createSensor` to not include `device_id` (will need to link it to a device elsewhere)
+    * Modify `createSensor` 
+        * do not include `device_id` (will need to link it to a device elsewhere)
+        * update indices of resultset and database statement values
     * Modify `createDevice` : don't `setDeviceId` for created sensors. Instead, create a new record in `devices_sensors` using `createDeviceSensor` (what happens if this crashes: orphaned sensors? what needs to be checked? can we access the `id` of both the sensor (yes, from `createSensor`) and device (yes - from `resultSet`) as they're being created?) 
 * Changes to `DbServletActions.java`
     * Create method `addDeviceSensor`
