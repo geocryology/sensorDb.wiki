@@ -4,12 +4,25 @@ We need to handle cases where the device is moved to a different sensor (either 
 Treat each `devices.id` as a unique combination of device + sensor.  Create a new devices entry whenever the device + sensor combination is changed, and "move" the old device (with identical `devices.serial_number`) to a new `location` ("device nirvana") with `record_observations=FALSE`. 
 
 ### Database changes
+* [ ] Create `Device Nirvana` location
+
 ### PermafrostDB (R-package) changes
 ### Behavioural Changes
 * When swapping loggers in the field, *must* record which loggers were swapped (e.g. replaced E50xxx with E50yyy at site z on 'YYYYMMDD HHMMSS')
 ### SensorDB Changes
-* 
+* [ ] Provide a way to 'swap' devices if not done in PermafrostDB
+* [ ] In `DbApiMemory` and `DbApiJdbc` modify `getDeviceFromSerialNumber` to return `List<Device>` or make a new method. Remove checks that throw exceptions when multiple devices are returned 
+* [ ] `SensorFileImporter.importFile()` needs some changes: 
+    1. First get *all* devices with the serial number
+    2. then for each observation:
+        a. find out where each of those devices was
+        b. get the device D_0 for one that was "active" (i.e. not in "device nirvana")
+        c. make sure *that* one is unique
+        d. make a HashMap(Label,Sensor) for that device
+    3. This all has to get moved inside `insertSample` and its a mess.
+
 ### Microservices (PermafrostNet) changes
+* Probably none
 
 ## Link table Solution
 Add a new table (`devices_sensors`) that links the devices and sensors tables with a timestamp, similar to the behaviour of `devices_locations`
@@ -29,6 +42,7 @@ Add a new table (`devices_sensors`) that links the devices and sensors tables wi
 * [ ] Ensure there are no other devices that are missing timestamp
 * [ ] Remove `sensors.device_id` foreign key?
 * [ ] Update SQL statements used to create database to reflect changes
+* [ ] Create "No Device" device (for orphaned sensors who have had their sensor removed)
 ### PermafrostDB (R-package) changes
 ### Behavioural Changes
 ### SensorDB Changes
@@ -70,4 +84,10 @@ Add a new table (`devices_sensors`) that links the devices and sensors tables wi
     * [ ] Review and modify existing tests where the tests use sensor.deviceId
     * [ ] Create new tests (following examples from analogous classes and their tests)
 * [ ] New major version
+* [ ] Traceability
+    * [ ] Create new interface like  `ImportReport`.. maybe  `DeviceSwapReport` ?
+    * [ ] Implement `DeviceSwapReportMemory`
+    * [ ] 
 ### Microservices (PermafrostNet) changes
+* [ ] Observations API
+    * [ ] No changes (`devices` don't come into the picture)
