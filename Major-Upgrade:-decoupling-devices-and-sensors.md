@@ -39,11 +39,11 @@ Add a new table (`devices_sensors`) that links the devices and sensors tables wi
         * calls to `setDeviceId`
     * does `getSensorsFromDeviceId` need to accept a date as a second argument? Or change how uplodas are handled?
 * Create new `DeviceSensor` object that looks like `DeviceLocation`
-* Modify `DbApiJdbc` object
-    * Create new method `createDeviceSensor` in `DbApiJdbc`
-    * Create new method `getDeviceSensor` in `DbApiJdbc`.
-    * Create new method `getDeviceSensorFromDeviceId` in `DbApiJdbc`
-    * Create new method `getSensorFromDeviceSensor` in `DbApiJdbc`
+* Modify `DbApiJdbc` object (and also `DbApiMemory()` for testing purposes and also in the `DbAPI` interface)
+    * Create new method `createDeviceSensor`
+    * Create new method `getDeviceSensor`
+    * Create new method `getDeviceSensorFromDeviceId`
+    * Create new method `getSensorFromDeviceSensor` 
     * Modify `createSensor` to not include `device_id` (will need to link it to a device elsewhere)
     * Modify `createDevice` : don't `setDeviceId` for created sensors. Instead, create a new record in `devices_sensors` using `createDeviceSensor` (what happens if this crashes: orphaned sensors? what needs to be checked? can we access the `id` of both the sensor (yes, from `createSensor`) and device (yes - from `resultSet`) as they're being created?) 
 * Changes to `DbServletActions.java`
@@ -62,4 +62,8 @@ Add a new table (`devices_sensors`) that links the devices and sensors tables wi
 * Deal with the creation of new sensor-device combinations from a template
     * we'll have to also make the timestamped linking record
     * traces back to `getSensorsFromDeviceId`
+* Testing
+    * Review and modify existing tests where the tests use sensor.deviceId
+    * Create new tests (following examples from analogous classes and their tests)
+* New major version
 ### Microservices (PermafrostNet) changes
