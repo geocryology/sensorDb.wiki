@@ -61,7 +61,7 @@ Add a new table (`devices_sensors`) that links the devices and sensors tables wi
     * [x] Create new method `getSensorFromSensorId`
     * [x] Create new method `getDeviceSensor`
     * [x] Create new method `getDeviceSensorFromDeviceId`
-    * [ ] Create new method `getSensorFromDeviceSensor` 
+    * [x] Create new method `getSensorFromDeviceSensor` 
     * [ ] Modify `createSensor` 
         * [ ] do not include `device_id` (will need to link it to a device elsewhere)
         * [ ] update indices of resultset and database statement values
