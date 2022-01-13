@@ -36,6 +36,7 @@ Add a new table (`devices_sensors`) that links the devices and sensors tables wi
 |`timestamp`|`TIMESTAMP(6) WITH TIME ZONE`|
 |`device_id`|`UUID`|
 |`sensor_id` |`UUID`|
+|`notes` | `text`|
 
 * [ ] Populate `devices_sensors`, linking all existing sensor-device combinations using `devices.acquired on` as the timestamp
 * [ ] For all "human observation" sensors, use arbitrary early date as timestamp 
