@@ -59,8 +59,8 @@ Add a new table (`devices_sensors`) that links the devices and sensors tables wi
 * [ ] Modify `DbApiJdbc` object (and also `DbApiMemory()` for testing purposes and also in the `DbAPI` interface)
     * [x] Create new method `createDeviceSensor`
     * [x] Create new method `getSensorFromSensorId`
-    * [ ] Create new method `getDeviceSensor`
-    * [ ] Create new method `getDeviceSensorFromDeviceId`
+    * [x] Create new method `getDeviceSensor`
+    * [x] Create new method `getDeviceSensorFromDeviceId`
     * [ ] Create new method `getSensorFromDeviceSensor` 
     * [ ] Modify `createSensor` 
         * [ ] do not include `device_id` (will need to link it to a device elsewhere)
