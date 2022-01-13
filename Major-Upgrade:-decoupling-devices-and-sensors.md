@@ -55,9 +55,10 @@ Add a new table (`devices_sensors`) that links the devices and sensors tables wi
         * [ ] Delete or deprecate methods `sensor.setDeviceId()` and `sensor.getDeviceId()`
         * [ ] any `resultSet` returned from the database when creating a sensor needs indices incremented 
     * [ ] does `getSensorsFromDeviceId` need to accept a date as a second argument? Or change how uplodas are handled?
-* [ ] Create new `DeviceSensor` object that looks like `DeviceLocation`
+* [x] Create new `DeviceSensor` object that looks like `DeviceLocation`
 * [ ] Modify `DbApiJdbc` object (and also `DbApiMemory()` for testing purposes and also in the `DbAPI` interface)
-    * [ ] Create new method `createDeviceSensor`
+    * [x] Create new method `createDeviceSensor`
+    * [x] Create new method `getSensorFromSensorId`
     * [ ] Create new method `getDeviceSensor`
     * [ ] Create new method `getDeviceSensorFromDeviceId`
     * [ ] Create new method `getSensorFromDeviceSensor` 
