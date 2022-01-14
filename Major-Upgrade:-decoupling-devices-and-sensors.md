@@ -54,7 +54,6 @@ Add a new table (`devices_sensors`) that links the devices and sensors tables wi
         * [ ] Remove attribute `deviceId`
         * [ ] Delete or deprecate methods `sensor.setDeviceId()` and `sensor.getDeviceId()`
         * [ ] any `resultSet` returned from the database when creating a sensor needs indices incremented 
-    * [ ] does `getSensorsFromDeviceId` need to accept a date as a second argument? Or change how uplodas are handled?
 * [x] Create new `DeviceSensor` object that looks like `DeviceLocation`
 * [ ] Modify `DbApiJdbc` object (and also `DbApiMemory()` for testing purposes and also in the `DbAPI` interface)
     * [x] Create new method `createDeviceSensor`
@@ -73,11 +72,11 @@ Add a new table (`devices_sensors`) that links the devices and sensors tables wi
     * [ ] Modify `getSensorsFromDeviceId` or create `getSensorsFromDeviceIdAtTimestamp` to only get sensors at particular time
     * [ ] Modify `buildSensorJson` to not include 
 * [ ] Changes to `sensorDb-upload-observations/*`
-    * [ ] Create class `DeviceSensorInventory` analogous to `DeviceLocator`
-        * [ ] create method `getSensorsFromTimestamp` (`public List<Sensor> getSensorsFromTimestamp(Date timestamp)`)
+    * [x] Create class `DeviceSensorHistory` analogous to `DeviceLocator`
+        * [x] create method `getSensorsFromTimestamp` (`public List<Sensor> getSensorsFromTimestamp(Date timestamp)`)
 * [ ] **Changes to `SensorFileImporter` (I think this is where things get tough)**
     * [ ] Currently, the class gets all sensors through a call to `dbAPI.getSensorsFromDeviceId(device_id)`. Then checks to make sure each label points to a single sensor and that all columns (labels have a sensor) (a bijection?). We will start to return duplicate sensors-per-label. The method `insertSample` takes the `Sensor` object and a `DeviceLocator` which uses the timestamp to get the proper location.  There would be an analagous solution where we pass a label and a `DeviceSensorInventory`.  But we should still check that there aren't duplicate/missing sensor:label relations _for that particular timestep_.
-    * [ ] create new class `DeviceSensorHistory(List<deviceSensor> devicesSensors, List<Sensor> Sensors)` with method `List<Sensor> sensorsFromTimestamp(Date correctedTime)` 
+    * [x] create new class `DeviceSensorHistory(List<deviceSensor> devicesSensors, List<Sensor> Sensors)` with method `List<Sensor> sensorsFromTimestamp(Date correctedTime)` 
     * [ ] Create new class `SensorSelector(List<Sensor> sensors, List<String> labels) with method `Sensor sensorFromLabel(String label)`. This creates the `HashMap<String,Sensor>` that is currently done in `SensorFileImporter.importFile` and performs the necessary checks.  The `SensorSelector` is passed to `insertSample` along with the `String sensorLabel` for a particular observation.
 * [ ] Deal with the creation of new sensor-device combinations from a template
     * [ ] we'll have to also make the timestamped linking record
