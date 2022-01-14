@@ -69,7 +69,7 @@ Add a new table (`devices_sensors`) that links the devices and sensors tables wi
 * [ ] Changes to `DbServletActions.java`
     * [x] Create method `addDeviceSensor`
     * [x] Create method `buildDeviceSensorJson`
-    * [ ] Create method `getDeviceSensors`
+    * [x] Create method `getDeviceSensors`
     * [ ] Modify `getSensorsFromDeviceId` or create `getSensorsFromDeviceIdAtTimestamp` to only get sensors at particular time
     * [ ] Modify `buildSensorJson` to not include 
 * [ ] Changes to `sensorDb-upload-observations/*`
