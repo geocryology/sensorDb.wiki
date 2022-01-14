@@ -67,8 +67,8 @@ Add a new table (`devices_sensors`) that links the devices and sensors tables wi
         * [ ] update indices of resultset and database statement values
     * [ ] Modify `createDevice` : don't `setDeviceId` for created sensors. Instead, create a new record in `devices_sensors` using `createDeviceSensor` (what happens if this crashes: orphaned sensors? what needs to be checked? can we access the `id` of both the sensor (yes, from `createSensor`) and device (yes - from `resultSet`) as they're being created?) 
 * [ ] Changes to `DbServletActions.java`
-    * [ ] Create method `addDeviceSensor`
-    * [ ] Create method `buildDeviceSensorJson`
+    * [x] Create method `addDeviceSensor`
+    * [x] Create method `buildDeviceSensorJson`
     * [ ] Create method `getDeviceSensors`
     * [ ] Modify `getSensorsFromDeviceId` or create `getSensorsFromDeviceIdAtTimestamp` to only get sensors at particular time
     * [ ] Modify `buildSensorJson` to not include 
