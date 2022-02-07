@@ -45,6 +45,7 @@ Add a new table (`devices_sensors`) that links the devices and sensors tables wi
 * [ ] Update SQL statements used to create database to reflect changes
 * [ ] Create "No Device" device (for orphaned sensors who have had their sensor removed)
 
+#### Migration code
 ```SQL
 /* # create new table  # */
 
