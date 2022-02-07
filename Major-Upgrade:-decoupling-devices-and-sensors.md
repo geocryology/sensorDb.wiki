@@ -96,7 +96,6 @@ INSERT INTO devices (device_type, manufacturer, acquired_on, notes)
 
 /*  delete constraints */
 ALTER TABLE public.sensors DROP CONSTRAINT fk_device_id;
-ALTER TABLE public.sensors DROP CONSTRAINT sensors_pk;
  
 /* delete field sensors.device_id */
 ALTER TABLE public.sensors DROP COLUMN device_id;
