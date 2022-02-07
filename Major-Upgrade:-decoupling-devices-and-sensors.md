@@ -44,6 +44,74 @@ Add a new table (`devices_sensors`) that links the devices and sensors tables wi
 * [ ] Remove `sensors.device_id` foreign key?
 * [ ] Update SQL statements used to create database to reflect changes
 * [ ] Create "No Device" device (for orphaned sensors who have had their sensor removed)
+
+```SQL
+/* # create new table  # */
+
+CREATE TABLE public.devices_sensors(
+     id uuid NOT NULL DEFAULT uuid_generate_v4(),
+     timestamp timestamp WITH TIME ZONE NOT NULL,
+     device_id uuid NOT NULL,
+     sensor_id uuid NOT NULL,
+     notes text,
+     CONSTRAINT device_sensor_pk PRIMARY KEY (id)
+
+);
+ALTER TABLE public.devices_sensors OWNER TO observations_admin;
+
+ALTER TABLE public.devices_sensors ADD CONSTRAINT device_sensor_fk_device FOREIGN KEY (device_id)
+REFERENCES public.devices (id) MATCH FULL
+ON DELETE NO ACTION ON UPDATE NO ACTION;
+
+ALTER TABLE public.devices_sensors ADD CONSTRAINT device_sensor_fk_sensor FOREIGN KEY (sensor_id)
+REFERENCES public.sensors (id) MATCH FULL
+ON DELETE NO ACTION ON UPDATE NO ACTION;
+
+GRANT SELECT on devices_sensors to observations_read;
+GRANT SELECT, INSERT, UPDATE, DELETE on devices_sensors to observations_write;
+
+
+/*   copy data */
+INSERT INTO devices_sensors (timestamp, device_id, sensor_id, notes)                
+     VALUES (SELECT devices.acquired_on as timestamp,
+                    devices.id as device_id,
+                    sensors.id as sensor_id,
+                    'Interpreted from old devices.aquired_on' as notes
+               FROM devices
+                    INNER JOIN sensors ON sensors.device_id = devices.id
+            );
+
+/* Create 'No Device' device */
+INSERT INTO devices (device_type, manufacturer, acquired_on, notes)
+            VALUES (
+                   'no device',
+                   'generic device',
+                   make_timestamptz(1900, 1, 1, 00, 00, 00, 'UTC'),
+                   'This devices links to sensors that have been disconnected from a device.'
+                   )
+  RETURNING id;
+/* */ 
+
+
+/*  == Later == # */
+
+/*  delete constraints */
+ALTER TABLE public.sensors DROP CONSTRAINT fk_device_id;
+ALTER TABLE public.sensors DROP CONSTRAINT sensors_pk;
+ 
+/* delete field sensors.device_id */
+ALTER TABLE public.sensors DROP COLUMN device_id;
+
+/* Checks */
+
+/* All sensors linked to a device */
+SELECT sensors.sensor_id, sensors.label, devices_sensors.id
+  FROM sensors 
+       LEFT JOIN devices_sensors
+       ON sensors.id = devices_sensors.sensor_id
+ WHERE devices_sensors.id IS NULL;
+ 
+```
 ### PermafrostDB (R-package) changes
 ### Behavioural Changes
 ### SensorDB Changes
