@@ -103,7 +103,7 @@ ALTER TABLE public.sensors DROP COLUMN device_id;
 /* Checks */
 
 /* All sensors linked to a device */
-SELECT sensors.sensor_id, sensors.label, devices_sensors.id
+SELECT sensors.id, sensors.label, devices_sensors.id
   FROM sensors 
        LEFT JOIN devices_sensors
        ON sensors.id = devices_sensors.sensor_id
