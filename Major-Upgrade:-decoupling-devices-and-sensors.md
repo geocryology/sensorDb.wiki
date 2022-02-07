@@ -109,6 +109,23 @@ SELECT sensors.id, sensors.label, devices_sensors.id
        ON sensors.id = devices_sensors.sensor_id
  WHERE devices_sensors.id IS NULL;
  
+/* can select manual obs */ 
+SELECT sensors.label 
+   FROM sensors 
+        INNER JOIN devices_sensors ON sensors.id = devices_sensors.sensor_id
+        INNER JOIN devices ON devices.id = devices_sensors.device_id
+ WHERE devices.device_type = 'human observation';
+
+/* can select sensor */
+SELECT sensors.label,
+       devices.manufacturer_device_name, 
+       devices_sensors.timestamp as added_to_device_on
+  FROM sensors 
+        INNER JOIN devices_sensors ON sensors.id = devices_sensors.sensor_id
+        INNER JOIN devices ON devices.id = devices_sensors.device_id
+ WHERE devices.id = 'cd28efd8-2852-4c79-82db-f5169d37901d'
+       AND devices_sensors.timestamp > make_timestamptz(1900, 1, 1, 00, 00, 00, 'UTC');
+
 ```
 ### PermafrostDB (R-package) changes
 ### Behavioural Changes
