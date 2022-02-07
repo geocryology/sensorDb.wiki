@@ -73,13 +73,12 @@ GRANT SELECT, INSERT, UPDATE, DELETE on devices_sensors to observations_write;
 
 /*   copy data */
 INSERT INTO devices_sensors (timestamp, device_id, sensor_id, notes)                
-     VALUES (SELECT devices.acquired_on as timestamp,
-                    devices.id as device_id,
-                    sensors.id as sensor_id,
-                    'Interpreted from old devices.aquired_on' as notes
-               FROM devices
-                    INNER JOIN sensors ON sensors.device_id = devices.id
-            );
+       SELECT devices.acquired_on as timestamp,
+              devices.id as device_id,
+              sensors.id as sensor_id,
+              Interpreted from old devices.aquired_on' as notes
+         FROM devices
+              INNER JOIN sensors ON sensors.device_id = devices.id;
 
 /* Create 'No Device' device */
 INSERT INTO devices (device_type, manufacturer, acquired_on, notes)
