@@ -77,7 +77,7 @@ INSERT INTO devices_sensors (timestamp, device_id, sensor_id, notes)
        SELECT devices.acquired_on as timestamp,
               devices.id as device_id,
               sensors.id as sensor_id,
-              Interpreted from old devices.aquired_on' as notes
+              'Interpreted from old devices.aquired_on' as notes
          FROM devices
               INNER JOIN sensors ON sensors.device_id = devices.id;
 
