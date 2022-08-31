@@ -140,6 +140,7 @@ SELECT sensors.label,
        AND devices_sensors.timestamp > make_timestamptz(1900, 1, 1, 00, 00, 00, 'UTC');
 
 ```
+* Re-open connections to database (through openstack)
 ### PermafrostDB (R-package) changes
 ### Behavioural Changes
 ### SensorDB Changes
