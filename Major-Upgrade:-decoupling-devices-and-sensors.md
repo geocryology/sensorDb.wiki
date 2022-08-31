@@ -46,6 +46,18 @@ Add a new table (`devices_sensors`) that links the devices and sensors tables wi
 * [ ] Create "No Device" device (for orphaned sensors who have had their sensor removed)
 
 #### Migration code
+* First, close connections to database (block port through openstack)
+* stop sensordb
+* Then, make a backup copy of the database
+```SQL
+CREATE DATABASE observations_legacy WITH TEMPLATE observations OWNER postgres;
+```
+or if errors:
+```SQL
+SELECT pg_terminate_backend(pg_stat_activity.pid) FROM pg_stat_activity 
+WHERE pg_stat_activity.datname = 'observations' AND pid <> pg_backend_pid();
+```
+* then connect to observations and:
 ```SQL
 /* # create new table  # */
 
